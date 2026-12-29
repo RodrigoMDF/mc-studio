@@ -1,462 +1,205 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MC Studio | Ipanema — Prévia RD Digital</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #09090b;
-      --surface: #121216;
-      --surface-2: #19191f;
-      --gold: #d6ab52;
-      --gold-soft: rgba(214, 171, 82, 0.16);
-      --border: rgba(214, 171, 82, 0.28);
-      --text: #f6f4ef;
-      --muted: #c2bdb2;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1d170c 0%, var(--bg) 52%);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .container {
-      width: min(1040px, 100% - 32px);
-      margin: 0 auto;
-    }
-
-    /* Banner de prévia */
-    .preview-bar {
-      background: var(--gold-soft);
-      border-bottom: 1px solid var(--border);
-      color: var(--gold);
-      font-size: 0.82rem;
-      text-align: center;
-      padding: 8px 16px;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(10px);
-      background: rgba(9, 9, 11, 0.85);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 0;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
-
-    .logo-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      display: grid;
-      place-items: center;
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 700;
-      color: var(--gold);
-      font-size: 1.15rem;
-    }
-
-    .logo-text strong {
-      display: block;
-      letter-spacing: 0.14em;
-      font-size: 0.92rem;
-      color: var(--gold);
-    }
-
-    .logo-text span {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #e2be6c, #b9892f);
-      color: #0b0b0d;
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 68px 0 56px;
-      display: grid;
-      gap: 28px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--gold-soft);
-      color: var(--gold);
-      font-size: 0.82rem;
-      width: fit-content;
-    }
-
-    h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      line-height: 1.05;
-      font-weight: 700;
-      max-width: 16ch;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--gold);
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 56ch;
-      font-size: 1.02rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .stat {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .stat strong {
-      display: block;
-      color: var(--gold);
-      font-size: 1.15rem;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    /* Seções */
-    section {
-      padding: 56px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .section-head {
-      margin-bottom: 28px;
-    }
-
-    .section-head h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
-      color: var(--text);
-    }
-
-    .section-head p {
-      color: var(--muted);
-      max-width: 56ch;
-      margin-top: 6px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card-tag {
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .card h3 {
-      font-size: 1.12rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Galeria / Espaço para fotos */
-    .gallery-note {
-      background: var(--surface-2);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    /* Localização e contato */
-    .info-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 22px;
-    }
-
-    .info-card h3 {
-      color: var(--gold);
-      font-size: 1rem;
-      margin-bottom: 10px;
-    }
-
-    .info-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 6px;
-    }
-
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 28px 0 44px;
-      color: var(--muted);
-      font-size: 0.84rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    footer a {
-      color: var(--gold);
-      text-decoration: none;
-    }
-
-    @media (max-width: 720px) {
-      .nav-links {
-        display: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC Studio Ipanema | Cabelos, unhas e sobrancelhas</title>
+<meta name="description" content="Salão unissex na Visconde de Pirajá, 156, em Ipanema. Terça a sábado, 9h às 19h.">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#090807;--carvao:#15120e;--ouro:#cfa650;--luz:#f4dea0;--marfim:#f4ecdc;--areia:#b9ae9b;--linha:#cfa65040}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--marfim);font:400 16px/1.65 Manrope,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.8rem,9vw,6rem)}
+h2{font-size:clamp(2.1rem,5vw,3.4rem);margin-bottom:12px}
+h3{font-size:1.7rem;color:var(--luz)}
+p{color:var(--areia)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px}
+.wrap{width:min(1060px,100% - 40px);margin:auto}
+.aviso{font-size:.78rem;text-align:center;padding:7px 12px;color:var(--ouro);border-bottom:1px solid var(--linha)}
+header{position:sticky;top:0;z-index:5;background:#090807e6;backdrop-filter:blur(10px)}
+nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:12px 0}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:1.4rem Italiana,serif}
+.selo{width:46px;height:46px;border-radius:50%;border:1px solid var(--ouro);display:grid;place-items:center;overflow:hidden;color:var(--luz)}
+.selo img{width:100%;height:100%;object-fit:cover}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.9rem}
+nav ul a{text-decoration:none;color:var(--areia)}
+.hero{position:relative;min-height:82vh;display:flex;align-items:center;text-align:center;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding:60px 0;text-shadow:0 2px 20px #000}
+.hero p{max-width:46ch;margin:20px auto 30px;color:var(--marfim)}
+.status{display:inline-block;margin-bottom:22px;font-size:.9rem;color:var(--luz)}
+.status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#8a8175;margin-right:8px}
+.status.on::before{background:#6fd08c;box-shadow:0 0 10px #6fd08c}
+.btn{display:inline-block;padding:14px 26px;border-radius:40px;border:1px solid var(--ouro);text-decoration:none;font-weight:700;margin:4px}
+.ouro{background:linear-gradient(110deg,#a97f2c,var(--luz),#b98d35);color:#171105;border:0}
+section{padding:80px 0;scroll-margin-top:80px}
+.servico{display:grid;grid-template-columns:1fr 2fr;gap:12px 30px;padding:26px 0;border-bottom:1px solid var(--linha)}
+.agenda{background:var(--carvao)}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:40px;margin-top:30px}
+fieldset{border:0;margin-bottom:22px}
+legend{margin-bottom:10px;font-weight:700}
+.chips label{display:inline-block;margin:0 6px 8px 0;cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:9px 16px;border:1px solid var(--linha);border-radius:30px}
+.chips input:checked+span{background:var(--ouro);color:#171105}
+.chips input:focus-visible+span{outline:2px solid var(--luz)}
+.balao{background:#0f2a20;border-radius:18px 18px 4px 18px;padding:20px;margin-bottom:18px;white-space:pre-line;color:#eaf5ee}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:28px 0}
+.fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.ad{position:relative;max-width:480px;aspect-ratio:4/5;margin:28px 0;overflow:hidden;border-radius:6px}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#depois{clip-path:inset(0 0 0 50%)}
+.ad input{position:absolute;left:0;bottom:16px;width:100%;accent-color:var(--ouro)}
+iframe{width:100%;height:320px;border:0;border-radius:12px;filter:grayscale(1) invert(.9) sepia(.3)}
+footer{border-top:1px solid var(--linha);padding:30px 0 100px;font-size:.85rem;color:var(--areia);text-align:center}
+.zap{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;display:none}
+.intro{position:fixed;inset:0;z-index:20;background:var(--preto);display:grid;place-items:center;font:5rem Italiana,serif;color:var(--luz);animation:sai .6s 1.3s forwards}
+.intro b{font-weight:400;animation:surge 1.2s both}
+@keyframes surge{from{opacity:0;letter-spacing:.5em;filter:blur(8px)}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+@media(max-width:700px){.servico{grid-template-columns:1fr}.zap{display:block}nav>.btn{display:none}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <div class="preview-bar">
-    Prévia conceitual criada pela <strong>RD Digital</strong> (agenciarddigital.com.br) para avaliação do MC Studio.
+<div class="intro" aria-hidden="true"><b>MC</b></div>
+<div class="aviso">Prévia criada pela <a href="https://agenciarddigital.com.br">RD Digital</a> para avaliação do MC Studio</div>
+
+<header>
+<nav class="wrap">
+  <a class="marca" href="#"><span class="selo"><img src="logo.png" alt="" onerror="this.replaceWith('MC')"></span>MC Studio</a>
+  <ul><li><a href="#servicos">Serviços</a></li><li><a href="#agendar">Agendar</a></li><li><a href="#trabalhos">Trabalhos</a></li><li><a href="#local">Onde estamos</a></li></ul>
+  <a class="btn ouro" href="#agendar">Agendar horário</a>
+</nav>
+</header>
+
+<main>
+<div class="hero">
+  <canvas id="fios" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="status" id="status">Terça a sábado, 9h às 19h</span>
+    <h1>Seu cabelo e suas unhas,<br>no coração de Ipanema</h1>
+    <p>Salão unissex na Visconde de Pirajá. Escolha o que deseja fazer e chame a gente no WhatsApp.</p>
+    <a class="btn ouro" href="#agendar">Agendar horário</a>
+    <a class="btn" href="https://www.instagram.com/mcstudiosalao/" target="_blank" rel="noopener">Ver no Instagram</a>
   </div>
+</div>
 
-  <header>
-    <div class="container nav">
-      <a class="logo" href="#">
-        <div class="logo-mark">MC</div>
-        <div class="logo-text">
-          <strong>MC STUDIO</strong>
-          <span>Ipanema · RJ</span>
-        </div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#galeria">Portfólio</a></li>
-        <li><a href="#contato">Localização</a></li>
-      </ul>
-      <a class="btn btn-gold" href="https://wa.me/5521997079105?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20do%20MC%20Studio%20e%20gostaria%20de%20agendar." target="_blank" rel="noopener">
-        Agendar no WhatsApp
-      </a>
+<section id="servicos" class="wrap">
+  <h2>O que fazemos</h2>
+  <div class="servico"><h3>Cabelos</h3><p>Corte unissex, escova, coloração, loiros, hidratação e finalização.</p></div>
+  <div class="servico"><h3>Unhas</h3><p>Manicure, pedicure e alongamento com acabamento caprichado.</p></div>
+  <div class="servico"><h3>Sobrancelhas</h3><p>Design que respeita o formato do seu rosto.</p></div>
+  <div class="servico"><h3>Depilação</h3><p>Atendimento express, para encaixar na sua rotina.</p></div>
+</section>
+
+<section id="agendar" class="agenda">
+<div class="wrap">
+  <h2>Monte seu horário</h2>
+  <p>Toque nas opções e a mensagem fica pronta. O salão confirma a disponibilidade.</p>
+  <div class="duas">
+    <form id="form">
+      <fieldset class="chips" data-nome="s"><legend>Serviços</legend></fieldset>
+      <fieldset class="chips" data-nome="d"><legend>Melhor dia</legend></fieldset>
+      <fieldset class="chips" data-nome="p"><legend>Período</legend></fieldset>
+    </form>
+    <div>
+      <div class="balao" id="msg" aria-live="polite"></div>
+      <a class="btn ouro" id="enviar" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
     </div>
-  </header>
+  </div>
+</div>
+</section>
 
-  <main>
-    <section class="hero" style="border-top: none;">
-      <div class="container">
-        <div class="eyebrow">5,0 ★ no Google Maps · Centro Comercial Visconde de Pirajá</div>
-        <h1>Cuidado completo em <em>Ipanema</em>, sem complicação.</h1>
-        <p>
-          Cabelos unissex, unhas, sobrancelhas e depilação express em um só lugar — com acesso rápido para
-          tirar dúvidas, conferir horários e agendar direto no WhatsApp.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="https://wa.me/5521997079105?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20hor%C3%A1rios%20no%20MC%20Studio." target="_blank" rel="noopener">
-            Falar com a recepção
-          </a>
-          <a class="btn btn-outline" href="https://www.instagram.com/mcstudiosalao/" target="_blank" rel="noopener">
-            Ver Instagram (@mcstudiosalao)
-          </a>
-        </div>
+<section id="trabalhos" class="wrap">
+  <h2>Nossos trabalhos</h2>
+  <p>Acompanhe cortes, cores e unhas feitos no estúdio.</p>
+  <div class="ad" id="ad" hidden>
+    <img id="antes" alt="Antes">
+    <img id="depois" alt="Depois">
+    <input type="range" value="50" aria-label="Comparar antes e depois" oninput="depois.style.clipPath='inset(0 0 0 '+this.value+'%)'">
+  </div>
+  <div class="fotos" id="fotos"></div>
+  <a class="btn" href="https://www.instagram.com/mcstudiosalao/" target="_blank" rel="noopener">Ver mais em @mcstudiosalao</a>
+</section>
 
-        <div class="stats">
-          <div class="stat">
-            <strong>Terça a sábado</strong>
-            <span>09h às 19h</span>
-          </div>
-          <div class="stat">
-            <strong>Localização</strong>
-            <span>Av. Visconde de Pirajá, 156 · Loja J</span>
-          </div>
-          <div class="stat">
-            <strong>Atendimento</strong>
-            <span>Cabelos, unhas, sobrancelhas e depilação</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="servicos">
-      <div class="container">
-        <div class="section-head">
-          <h2>Serviços em destaque</h2>
-          <p>Estrutura pensada para quem busca no Google e quer decidir rápido antes de mandar mensagem.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <span class="card-tag">Cabelos</span>
-            <h3>Cortes, loiros &amp; tratamentos</h3>
-            <p>Atendimento unissex, escova modeladora, tintura, hidratação e finalização sob medida.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Unhas</span>
-            <h3>Manicure, pedicure &amp; alongamento</h3>
-            <p>Cuidado detalhado das mãos e pés com foco em acabamento limpo e durabilidade.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Estética</span>
-            <h3>Sobrancelhas &amp; depilação express</h3>
-            <p>Design de sobrancelhas e atendimento prático para encaixar na rotina em Ipanema.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="galeria">
-      <div class="container">
-        <div class="section-head">
-          <h2>Antes &amp; depois / Galeria</h2>
-          <p>Nesta etapa inicial da prévia, deixamos esse bloco reservado para os melhores trabalhos do salão.</p>
-        </div>
-        <div class="gallery-note">
-          <strong>Dica para o ajuste com a equipe:</strong> substituir este bloco por 6 a 9 fotos selecionadas do
-          Instagram (loiros, unhas e atendimento) + link secundário para o canal do YouTube.
-        </div>
-      </div>
-    </section>
-
-    <section id="contato">
-      <div class="container">
-        <div class="section-head">
-          <h2>Onde estamos</h2>
-          <p>Fácil de achar no coração de Ipanema, próximo ao metrô General Osório.</p>
-        </div>
-        <div class="info-box">
-          <div class="info-card">
-            <h3>Endereço &amp; Horários</h3>
-            <p>Av. Visconde de Pirajá, 156 — Loja J</p>
-            <p>Ipanema, Rio de Janeiro — RJ</p>
-            <p>Terça a sábado: 09h às 19h</p>
-          </div>
-          <div class="info-card">
-            <h3>Canais diretos</h3>
-            <p>WhatsApp: (21) 99707-9105</p>
-            <p>Telefone fixo: (21) 2247-8106</p>
-            <p>Instagram: @mcstudiosalao</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <span>MC Studio · Prévia de landing page</span>
-      <span>Desenvolvido por <a href="https://agenciarddigital.com.br" target="_blank" rel="noopener">RD Digital</a></span>
+<section id="local" class="wrap">
+  <h2>Onde estamos</h2>
+  <div class="duas">
+    <div>
+      <p>Av. Visconde de Pirajá, 156, loja J<br>Centro Comercial Visconde de Pirajá<br>Ipanema, Rio de Janeiro<br><br>Terça a sábado, das 9h às 19h<br>Telefone: <a href="tel:+552122478106">(21) 2247-8106</a></p><br>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Visconde+de+Piraj%C3%A1+156+Ipanema" target="_blank" rel="noopener">Traçar rota</a>
     </div>
-  </footer>
+    <iframe title="Mapa do MC Studio" loading="lazy" src="https://www.google.com/maps?q=Rua+Visconde+de+Piraj%C3%A1,+156,+Ipanema&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>MC Studio. Site desenvolvido pela <a href="https://agenciarddigital.com.br">RD Digital</a>.</footer>
+<a class="btn ouro zap" href="#agendar">Agendar</a>
+
+<script>
+const ZAP='5521997079105';
+const opcoes={s:['Corte','Escova','Coloração ou loiro','Hidratação','Manicure','Pedicure','Sobrancelhas','Depilação'],d:['Terça','Quarta','Quinta','Sexta','Sábado'],p:['Manhã','Tarde','Fim de tarde']};
+document.querySelectorAll('[data-nome]').forEach(f=>{
+  const n=f.dataset.nome;
+  opcoes[n].forEach(o=>f.insertAdjacentHTML('beforeend',`<label><input type="${n==='s'?'checkbox':'radio'}" name="${n}" value="${o}"><span>${o}</span></label>`));
+});
+function montar(){
+  const d=new FormData(form);
+  let t='Olá, MC Studio! Vim pelo site e quero agendar.';
+  if(d.getAll('s').length)t+='\nServiços: '+d.getAll('s').join(', ');
+  if(d.get('d'))t+='\nDia: '+d.get('d');
+  if(d.get('p'))t+='\nPeríodo: '+d.get('p');
+  msg.textContent=t;
+  enviar.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
+}
+form.onchange=montar;montar();
+
+// Aberto agora, no horário de Brasília (não considera feriados)
+const agora=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const aberto=agora.getDay()>=2&&agora.getHours()>=9&&agora.getHours()<19;
+document.getElementById('status').textContent=aberto?'Aberto agora, até as 19h':'Fechado agora. Atendemos de terça a sábado, 9h às 19h';
+document.getElementById('status').classList.toggle('on',aberto);
+
+// Fotos: só aparecem se o arquivo existir na pasta "fotos"
+for(let i=1;i<=6;i++){
+  const im=new Image();
+  im.alt='Trabalho do MC Studio';
+  im.style.order=i;
+  im.onload=()=>document.getElementById('fotos').append(im);
+  im.src=`fotos/${i}.jpg`;
+}
+let prontas=0;
+['antes','depois'].forEach(n=>{
+  const im=document.getElementById(n);
+  im.onload=()=>{if(++prontas===2)ad.hidden=false};
+  im.src=`fotos/${n}.jpg`;
+});
+
+// Fios dourados que acompanham o dedo ou o mouse
+const c=document.getElementById('fios'),x=c.getContext('2d');
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let w,h,mx=.5,my=.5;
+function medir(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;if(calmo)desenhar(0)}
+function desenhar(t){
+  x.clearRect(0,0,w,h);
+  for(let i=0;i<38;i++){
+    const o=Math.sin(t/1800+i*.17)*40;
+    x.beginPath();
+    x.moveTo(-20,h*.72+i*5);
+    x.bezierCurveTo(w*.3,h*(my-.35)+i*7+o,w*(mx+.2),h*(my+.45)-i*3-o,w+20,h*.12+i*6);
+    x.strokeStyle=`hsla(42,62%,${38+i%7*7}%,.28)`;
+    x.stroke();
+  }
+  if(!calmo)requestAnimationFrame(desenhar);
+}
+c.parentElement.onpointermove=e=>{mx+=(e.clientX/w-mx)*.08;my+=(e.offsetY/h-my)*.04};
+onresize=medir;medir();if(!calmo)desenhar(0);
+</script>
 </body>
 </html>
